@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ProServe - Photography, Freelancing & Finance Services</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #0984e3;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+            --dark: #2d3436
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white !important
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin: 0 10px;
+            font-weight: 500;
+            transition: all 0.3s
+        }
+
+        .nav-link:hover {
+            color: var(--warning) !important;
+            transform: translateY(-2px)
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.9), rgba(9, 132, 227, 0.9)), url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1600');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px
+        }
+
+        .hero-btn {
+            background: var(--warning);
+            color: var(--dark);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 5px
+        }
+
+        .hero-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(253, 203, 110, 0.4)
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            height: 100%;
+            border-top: 4px solid transparent
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15)
+        }
+
+        .service-card.photography {
+            border-top-color: var(--danger)
+        }
+
+        .service-card.freelance {
+            border-top-color: var(--secondary)
+        }
+
+        .service-card.finance {
+            border-top-color: var(--success)
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            margin-bottom: 20px
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-weight: 600
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05)
+        }
+
+        .vendor-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s
+        }
+
+        .vendor-card:hover {
+            transform: translateY(-5px)
+        }
+
+        .vendor-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover
+        }
+
+        .vendor-body {
+            padding: 20px
+        }
+
+        .rating {
+            color: #ffa502
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary)
+        }
+
+        .badge-premium {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0
+        }
+
+        .stat-item {
+            text-align: center
+        }
+
+        .stat-item h2 {
+            font-size: 3rem;
+            font-weight: bold
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white
+        }
+
+        .category-badge {
+            background: var(--warning);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 5px
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px
+        }
+
+        .page-hidden {
+            display: none
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 1.5rem
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')"><i class="fas fa-briefcase"></i> ProServe</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('photography')">Photography</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('freelance')">Freelancing</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('finance')">GST & Finance</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="modal" data-bs-target="#vendorModal">Become
+                            a Vendor</a></li>
+                    <li class="nav-item"><button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                            data-bs-target="#loginModal"><i class="fas fa-user"></i> Login</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="homePage">
+        <section class="hero">
+            <div class="container">
+                <h1><i class="fas fa-rocket"></i> Your One-Stop Platform</h1>
+                <p>Photography • Freelancing • GST & Finance Services</p>
+                <button class="hero-btn" onclick="showPage('photography')"><i class="fas fa-camera"></i> Book
+                    Photography</button>
+                <button class="hero-btn" onclick="showPage('freelance')"><i class="fas fa-laptop-code"></i> Hire
+                    Freelancers</button>
+                <button class="hero-btn" onclick="showPage('finance')"><i class="fas fa-calculator"></i> Finance
+                    Services</button>
+            </div>
+        </section>
+
+        <section class="container my-5">
+            <h2 class="text-center mb-5 fw-bold">Our Services</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="service-card photography">
+                        <i class="fas fa-camera text-danger"></i>
+                        <h3>Photography Services</h3>
+                        <p>Professional photographers for weddings, events, corporate shoots, and personal portfolios
+                        </p>
+                        <ul class="text-start">
+                            <li>Wedding Photography</li>
+                            <li>Event Coverage</li>
+                            <li>Product Shoots</li>
+                            <li>Studio Bookings</li>
+                        </ul>
+                        <button class="btn btn-primary mt-3" onclick="showPage('photography')">Explore</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card freelance">
+                        <i class="fas fa-users text-primary"></i>
+                        <h3>Freelance Marketplace</h3>
+                        <p>Connect with skilled freelancers for design, development, writing, and editing projects</p>
+                        <ul class="text-start">
+                            <li>Web Development</li>
+                            <li>Graphic Design</li>
+                            <li>Content Writing</li>
+                            <li>Video Editing</li>
+                        </ul>
+                        <button class="btn btn-primary mt-3" onclick="showPage('freelance')">Explore</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card finance">
+                        <i class="fas fa-file-invoice-dollar text-success"></i>
+                        <h3>GST & Finance</h3>
+                        <p>Expert assistance for GST registration, filing, compliance, and accounting services</p>
+                        <ul class="text-start">
+                            <li>GST Registration</li>
+                            <li>Return Filing (GSTR-1, 3B)</li>
+                            <li>Tax Compliance</li>
+                            <li>Basic Accounting</li>
+                        </ul>
+                        <button class="btn btn-primary mt-3" onclick="showPage('finance')">Explore</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 stat-item mb-3">
+                        <h2>500+</h2>
+                        <p>Verified Vendors</p>
+                    </div>
+                    <div class="col-md-3 stat-item mb-3">
+                        <h2>2000+</h2>
+                        <p>Happy Clients</p>
+                    </div>
+                    <div class="col-md-3 stat-item mb-3">
+                        <h2>5000+</h2>
+                        <p>Projects Completed</p>
+                    </div>
+                    <div class="col-md-3 stat-item mb-3">
+                        <h2>4.8/5</h2>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container my-5">
+            <h2 class="text-center mb-5 fw-bold">Why Choose ProServe?</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h5 class="text-center">Verified Professionals</h5>
+                    <p class="text-center text-muted">All vendors are verified and rated</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <h5 class="text-center">Best Prices</h5>
+                    <p class="text-center text-muted">Competitive rates with no hidden charges</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h5 class="text-center">24/7 Support</h5>
+                    <p class="text-center text-muted">Customer support always available</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                    <h5 class="text-center">Secure Payments</h5>
+                    <p class="text-center text-muted">Safe and encrypted transactions</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PHOTOGRAPHY PAGE -->
+    <div id="photographyPage" class="page-hidden">
+        <section class="container my-5">
+            <h2 class="mb-4 fw-bold"><i class="fas fa-camera"></i> Photography Services</h2>
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <span class="category-badge" onclick="filterPhotography('all')">All</span>
+                    <span class="category-badge" onclick="filterPhotography('wedding')">Wedding</span>
+                    <span class="category-badge" onclick="filterPhotography('event')">Events</span>
+                    <span class="category-badge" onclick="filterPhotography('corporate')">Corporate</span>
+                    <span class="category-badge" onclick="filterPhotography('product')">Product</span>
+                </div>
+            </div>
+            <div class="row g-4" id="photographyContainer"></div>
+    </div>
+    </section>
+    </div>
+
+    <!-- FREELANCE PAGE -->
+    <div id="freelancePage" class="page-hidden">
+        <section class="container my-5">
+            <h2 class="mb-4 fw-bold"><i class="fas fa-laptop-code"></i> Freelance Services</h2>
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <span class="category-badge" onclick="filterFreelance('all')">All</span>
+                    <span class="category-badge" onclick="filterFreelance('design')">Design</span>
+                    <span class="category-badge" onclick="filterFreelance('development')">Development</span>
+                    <span class="category-badge" onclick="filterFreelance('writing')">Writing</span>
+                    <span class="category-badge" onclick="filterFreelance('editing')">Editing</span>
+                </div>
+            </div>
+            <div class="row g-4" id="freelanceContainer"></div>
+        </section>
+    </div>
+
+    <!-- FINANCE PAGE -->
+    <div id="financePage" class="page-hidden">
+        <section class="container my-5">
+            <h2 class="mb-4 fw-bold"><i class="fas fa-calculator"></i> GST & Finance Services</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="service-card finance">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>GST Registration</h4>
+                        <p class="price">₹2,999</p>
+                        <p>Complete GST registration with expert support</p>
+                        <button class="btn btn-primary" onclick="bookService('GST Registration', 2999)">Book
+                            Now</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card finance">
+                        <i class="fas fa-file-invoice"></i>
+                        <h4>GSTR-1 Filing</h4>
+                        <p class="price">₹999/month</p>
+                        <p>Monthly GSTR-1 return filing service</p>
+                        <button class="btn btn-primary" onclick="bookService('GSTR-1 Filing', 999)">Book Now</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card finance">
+                        <i class="fas fa-calculator"></i>
+                        <h4>GSTR-3B Filing</h4>
+                        <p class="price">₹1,499/month</p>
+                        <p>Monthly GSTR-3B return filing</p>
+                        <button class="btn btn-primary" onclick="bookService('GSTR-3B Filing', 1499)">Book Now</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card finance">
+                        <i class="fas fa-book"></i>
+                        <h4>Accounting Services</h4>
+                        <p class="price">₹4,999/month</p>
+                        <p>Basic bookkeeping and accounting</p>
+                        <button class="btn btn-primary" onclick="bookService('Accounting Services', 4999)">Book
+                            Now</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card finance">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Tax Compliance</h4>
+                        <p class="price">₹7,999</p>
+                        <p>Annual tax compliance package</p>
+                        <button class="btn btn-primary" onclick="bookService('Tax Compliance', 7999)">Book Now</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card finance">
+                        <i class="fas fa-briefcase"></i>
+                        <h4>Business Consultation</h4>
+                        <p class="price">₹1,999/hour</p>
+                        <p>Expert financial consultation</p>
+                        <button class="btn btn-primary" onclick="bookService('Business Consultation', 1999)">Book
+                            Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user"></i> Login / Sign Up</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Email / Mobile</label>
+                        <input type="text" class="form-control" placeholder="your@email.com or mobile">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control">
+                    </div>
+                    <button class="btn btn-primary w-100">Login</button>
+                    <div class="text-center mt-3">
+                        <small>Don't have an account? <a href="#">Sign Up</a></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VENDOR MODAL -->
+    <div class="modal fade" id="vendorModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-handshake"></i> Become a Vendor</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Service Type</label>
+                        <select class="form-select">
+                            <option>Photography</option>
+                            <option>Freelancing</option>
+                            <option>GST & Finance</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mobile Number</label>
+                        <input type="tel" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control">
+                    </div>
+                    <button class="btn btn-primary w-100">Submit Application</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKING MODAL -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-calendar-check"></i> Book Service</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h5 id="bookingServiceName"></h5>
+                    <p class="price" id="bookingPrice"></p>
+                    <div class="mb-3">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" class="form-control" id="customerName">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mobile</label>
+                        <input type="tel" class="form-control" id="customerMobile">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-control" id="bookingDate">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Additional Details</label>
+                        <textarea class="form-control" id="bookingDetails" rows="3"></textarea>
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="confirmBooking()"><i class="fas fa-check"></i>
+                        Confirm Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5><i class="fas fa-briefcase"></i> ProServe</h5>
+                    <p>Your trusted platform for professional services</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Quick Links</h5>
+                    <p><a href="#" class="text-white text-decoration-none">About Us</a></p>
+                    <p><a href="#" class="text-white text-decoration-none">Contact</a></p>
+                    <p><a href="#" class="text-white text-decoration-none">Terms & Conditions</a></p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Contact</h5>
+                    <p><i class="fas fa-envelope"></i> info@proserve.com</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                </div>
+            </div>
+            <hr style="border-color:rgba(255,255,255,0.3)">
+            <p>&copy; 2026 ProServe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const photographers = [
+            { id: 1, name: "Rahul Sharma", category: "wedding", image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400", rating: 4.9, price: 25000, location: "Mumbai", premium: true },
+            { id: 2, name: "Priya Studios", category: "event", image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=400", rating: 4.7, price: 15000, location: "Delhi" },
+            { id: 3, name: "Creative Lens", category: "corporate", image: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=400", rating: 4.8, price: 18000, location: "Bangalore", premium: true },
+            { id: 4, name: "Perfect Moments", category: "wedding", image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=400", rating: 4.9, price: 30000, location: "Kolkata", premium: true },
+            { id: 5, name: "Product Pro", category: "product", image: "https://images.unsplash.com/photo-1554080353-a576cf803bda?w=400", rating: 4.6, price: 8000, location: "Pune" },
+            { id: 6, name: "Event Masters", category: "event", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=400", rating: 4.7, price: 12000, location: "Chennai" }
+        ];
+
+        const freelancers = [
+            { id: 1, name: "Amit Kumar", category: "development", skill: "Full Stack Developer", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400", rating: 4.9, rate: 1500, premium: true },
+            { id: 2, name: "Sneha Patel", category: "design", skill: "UI/UX Designer", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400", rating: 4.8, rate: 1200 },
+            { id: 3, name: "Vikram Singh", category: "writing", skill: "Content Writer", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400", rating: 4.7, rate: 800 },
+            { id: 4, name: "Neha Gupta", category: "editing", skill: "Video Editor", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400", rating: 4.9, rate: 1000, premium: true },
+            { id: 5, name: "Rohit Verma", category: "development", skill: "Mobile App Developer", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400", rating: 4.8, rate: 1800, premium: true },
+            { id: 6, name: "Ananya Reddy", category: "design", skill: "Graphic Designer", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400", rating: 4.6, rate: 900 }
+        ];
+
+        let currentBooking = {};
+
+        function showPage(page) {
+            ['homePage', 'photographyPage', 'freelancePage', 'financePage'].forEach(p => {
+                document.getElementById(p).className = 'page-hidden';
+            });
+            document.getElementById(page + 'Page').className = '';
+            if (page === 'photography') renderPhotography(photographers);
+            if (page === 'freelance') renderFreelance(freelancers);
+            window.scrollTo(0, 0);
+        }
+
+        function renderPhotography(data) {
+            document.getElementById('photographyContainer').innerHTML = data.map(p => `
+<div class="col-md-4">
+<div class="vendor-card">
+${p.premium ? '<div class="p-2"><span class="badge-premium">PREMIUM</span></div>' : ''}
+<img src="${p.image}" class="vendor-img">
+<div class="vendor-body">
+<h5>${p.name}</h5>
+<p class="text-muted mb-2"><i class="fas fa-map-marker-alt"></i> ${p.location}</p>
+<div class="rating mb-2">${'★'.repeat(Math.floor(p.rating))}${p.rating % 1 ? '½' : ''} (${p.rating})</div>
+<p class="price">₹${p.price.toLocaleString()}</p>
+<button class="btn btn-primary w-100" onclick="bookVendor('${p.name}',${p.price})"><i class="fas fa-calendar"></i> Book Now</button>
+</div>
+</div>
+</div>
+`).join('');
+        }
+
+        function renderFreelance(data) {
+            document.getElementById('freelanceContainer').innerHTML = data.map(f => `
+<div class="col-md-4">
+<div class="vendor-card">
+${f.premium ? '<div class="p-2"><span class="badge-premium">PREMIUM</span></div>' : ''}
+<img src="${f.image}" class="vendor-img">
+<div class="vendor-body">
+<h5>${f.name}</h5>
+<p class="text-muted mb-2">${f.skill}</p>
+<div class="rating mb-2">${'★'.repeat(Math.floor(f.rating))}${f.rating % 1 ? '½' : ''} (${f.rating})</div>
+<p class="price">₹${f.rate}/hour</p>
+<button class="btn btn-primary w-100" onclick="bookVendor('${f.name}',${f.rate})"><i class="fas fa-handshake"></i> Hire Now</button>
+</div>
+</div>
+</div>
+`).join('');
+        }
+
+        function filterPhotography(cat) {
+            renderPhotography(cat === 'all' ? photographers : photographers.filter(p => p.category === cat));
+        }
+
+        function filterFreelance(cat) {
+            renderFreelance(cat === 'all' ? freelancers : freelancers.filter(f => f.category === cat));
+        }
+
+        function bookVendor(name, price) {
+            bookService(name, price);
+        }
+
+        function bookService(name, price) {
+            currentBooking = { name, price };
+            document.getElementById('bookingServiceName').textContent = name;
+            document.getElementById('bookingPrice').textContent = '₹' + price.toLocaleString();
+            new bootstrap.Modal(document.getElementById('bookingModal')).show();
+        }
+
+        function confirmBooking() {
+            const name = document.getElementById('customerName').value;
+            const mobile = document.getElementById('customerMobile').value;
+            const date = document.getElementById('bookingDate').value;
+            if (!name || !mobile || !date) {
+                alert('Please fill all required fields!');
+                return;
+            }
+            alert(`✅ Booking Confirmed!\n\nService: ${currentBooking.name}\nAmount: ₹${currentBooking.price}\nDate: ${date}\n\nOur team will contact you shortly!`);
+            bootstrap.Modal.getInstance(document.getElementById('bookingModal')).hide();
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerMobile').value = '';
+            document.getElementById('bookingDate').value = '';
+            document.getElementById('bookingDetails').value = '';
+        }
+    </script>
+</body>
+
+</html>
