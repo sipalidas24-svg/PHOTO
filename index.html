@@ -244,6 +244,19 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Photo Types
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" onclick="goPhotoType('wedding')">Wedding</a></li>
+                        <li><a class="dropdown-item" onclick="goPhotoType('birthday')">Birthday</a></li>
+                        <li><a class="dropdown-item" onclick="goPhotoType('prewedding')">Pre-Wedding</a></li>
+                        <li><a class="dropdown-item" onclick="goPhotoType('corporate')">Corporate</a></li>
+                        <li><a class="dropdown-item" onclick="goPhotoType('product')">Product</a></li>
+                    </ul>
+                </li>
+
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item"><a class="nav-link" onclick="showPage('home')">Home</a></li>
                     <li class="nav-item"><a class="nav-link" onclick="showPage('photography')">Photography</a></li>
@@ -251,6 +264,12 @@
                     <li class="nav-item"><a class="nav-link" onclick="showPage('finance')">GST & Finance</a></li>
                     <li class="nav-item"><a class="nav-link" data-bs-toggle="modal" data-bs-target="#vendorModal">Become
                             a Vendor</a></li>
+                            <li class="nav-item">
+                                <button class="btn btn-outline-light btn-sm me-2" data-bs-toggle="modal" data-bs-target="#studioRegisterModal">
+                                    <i class="fas fa-camera"></i> Register as Studio
+                                </button>
+                            </li>
+
                     <li class="nav-item"><button class="btn btn-warning btn-sm" data-bs-toggle="modal"
                             data-bs-target="#loginModal"><i class="fas fa-user"></i> Login</button></li>
                 </ul>
@@ -472,6 +491,18 @@
             </div>
         </section>
     </div>
+    <!-- CLIENT DASHBOARD -->
+    <div id="clientDashboard" class="page-hidden container my-5">
+        <h2><i class="fas fa-briefcase"></i> Client Dashboard</h2>
+        <p class="text-muted">Manage customer service requests</p>
+    
+        <ul>
+            <li>View new booking requests</li>
+            <li>Accept / Reject jobs</li>
+            <li>Update service status</li>
+        </ul>
+    </div>
+
 
     <!-- LOGIN MODAL -->
     <div class="modal fade" id="loginModal" tabindex="-1">
@@ -533,6 +564,51 @@
             </div>
         </div>
     </div>
+    <!-- STUDIO REGISTRATION MODAL -->
+    <div class="modal fade" id="studioRegisterModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-camera-retro"></i> Studio Registration
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Studio Name</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Owner Name</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Mobile Number</label>
+                            <input type="tel" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Photography Types</label><br>
+                            <label><input type="checkbox"> Wedding</label>
+                            <label><input type="checkbox"> Birthday</label>
+                            <label><input type="checkbox"> Pre-Wedding</label>
+                            <label><input type="checkbox"> Corporate</label>
+                            <label><input type="checkbox"> Product</label>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-100 mt-4">
+                        Submit for Verification
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <!-- BOOKING MODAL -->
     <div class="modal fade" id="bookingModal" tabindex="-1">
@@ -694,6 +770,66 @@ ${f.premium ? '<div class="p-2"><span class="badge-premium">PREMIUM</span></div>
             document.getElementById('bookingDate').value = '';
             document.getElementById('bookingDetails').value = '';
         }
+        function goPhotoType(type) {
+                showPage('photography');
+
+                const map = {
+                    wedding: 'wedding',
+                    birthday: 'event',
+                    prewedding: 'wedding',
+                    corporate: 'corporate',
+                    product: 'product'
+                };
+
+                filterPhotography(map[type] || 'all');
+            }
+            // ===== AUTH & ROLE LOGIC =====
+
+                let currentUser = null;
+
+                const users = [
+                    { email: "user@test.com", password: "1234", role: "customer", name: "Customer User" },
+                    { email: "client@test.com", password: "1234", role: "client", name: "Client User" }
+                ];
+
+                function handleLogin() {
+                    const input = document.querySelector('#loginModal input[type="text"]').value;
+                    const password = document.querySelector('#loginModal input[type="password"]').value;
+
+                    const user = users.find(
+                        u => u.email === input && u.password === password
+                    );
+
+                    if (!user) {
+                        alert("Invalid credentials");
+                        return;
+                    }
+
+                    currentUser = user;
+                    bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+                    routeUser();
+                }
+
+                function routeUser() {
+                    if (currentUser.role === "customer") {
+                        alert("Welcome Customer: " + currentUser.name);
+                        showPage('home');
+                    }
+
+                    if (currentUser.role === "client") {
+                        alert("Welcome Client: " + currentUser.name);
+                        showClientDashboard();
+                    }
+                }
+
+                function showClientDashboard() {
+                    ['homePage', 'photographyPage', 'freelancePage', 'financePage']
+                        .forEach(p => document.getElementById(p).className = 'page-hidden');
+
+                    document.getElementById('clientDashboard').className = '';
+                }
+
+
     </script>
 </body>
 
